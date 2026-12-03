@@ -1,4 +1,4 @@
-"""grimoire-readme-cards パッケージ初期化モジュール。"""
+"""grimoire-readme-cards パッケージ初期化モジュール / Package initialization for grimoire-readme-cards."""
 
 from __future__ import annotations
 

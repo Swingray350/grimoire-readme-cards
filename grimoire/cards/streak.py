@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマの連続コントリビューション（Vigilia Solis・12連月相／日輪）SVG レンダラー。"""
+"""魔導書（magic）テーマの連続コントリビューション（Vigilia Solis・12連月相／日輪）SVG レンダラー / Grimoire GitHub Streak SVG renderer (12 lunar phases / solar emblems)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from grimoire.theme import (
 
 N_SUNS = 12
 
-# ?demo=true 時に使用するサンプル連続記録情報
+# ?demo=true 時に使用するサンプル連続記録情報 / Sample streak payload used for ?demo=true mode
 DEMO_STREAK_INFO: dict[str, str | int] = {
     "current": 9,
     "longest": 9,
@@ -26,7 +26,7 @@ DEMO_STREAK_INFO: dict[str, str | int] = {
 
 
 def _format_span(start_str: str, end_str: str) -> str:
-    """開始日・終了日の文字列を短い英語表記（例: Nov 23 - Dec 01）へ整形する。"""
+    """開始日・終了日の文字列を短い英語表記（例: Nov 23 - Dec 01）へ整形する / Format start/end date strings into short notation (e.g. Nov 23 - Dec 01)."""
     if not start_str or not end_str:
         return "-"
     start_dt = datetime.strptime(start_str, "%Y-%m-%d")
@@ -37,7 +37,7 @@ def _format_span(start_str: str, end_str: str) -> str:
 
 
 def calculate_streaks(days: list[tuple[str, int]]) -> dict[str, str | int]:
-    """日別コントリビューション一覧から Current Streak と Longest Streak および期間を算出する。"""
+    """日別コントリビューション一覧から Current Streak と Longest Streak および期間を算出する / Compute Current Streak, Longest Streak, and date spans from daily contributions."""
     if not days:
         return {
             "current": 0,
@@ -86,12 +86,12 @@ def calculate_streaks(days: list[tuple[str, int]]) -> dict[str, str | int]:
 
 
 def _unit_days(count: int) -> str:
-    """単数・複数に応じた Day / Days ラベルを返す。"""
+    """単数・複数に応じた Day / Days ラベルを返す / Return singular 'Day' or plural 'Days' label."""
     return "Day" if count == 1 else "Days"
 
 
 def _build_streak_moon_shape(sx: float, sy: float, illum: float, r: float = 8.0) -> tuple[str, str]:
-    """輝面割合 illum (0..1) に応じた右側点灯月相の要素種別('circle'|'path')と d 属性を返す。"""
+    """輝面割合 illum (0..1) に応じた右側点灯月相の要素種別('circle'|'path')と d 属性を返す / Return shape kind ('circle' or 'path') and path d for a right-lit moon phase at illum (0..1)."""
     if illum >= 0.995:
         return "circle", ""
 
@@ -112,7 +112,7 @@ def build_streak_svg(
     theme_key: str = "dark",
     title: str = "GitHub Streak",
 ) -> str:
-    """12連月相（ダーク）／12連日輪（ライト）を備えた魔導書風 GitHub Streak SVG を生成する。"""
+    """12連月相（ダーク）／12連日輪（ライト）を備えた魔導書風 GitHub Streak SVG を生成する / Build grimoire GitHub Streak SVG with 12 moon phases (dark) or 12 suns (light)."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     width, height = 470, 195
@@ -142,7 +142,7 @@ def build_streak_svg(
         status_glow = f"var(--ink-glow, {theme.ink_glow})"
         status_text = "Standby"
 
-    # 共通サイクル同期（見出し → 左から順にシンボル → Current ＆ New Record! → 全点灯保持 → 一斉消灯）
+    # 共通サイクル同期（見出し → 左から順にシンボル → Current ＆ New Record! → 全点灯保持 → 一斉消灯） / Shared cycle sync: heading -> left-to-right symbols -> Current & New Record! -> hold -> fade out together
     cycle_begin = 0.4
     title_text = clean_text(title, default="GitHub Streak", max_len=24)
     title_start_sec = 0.30
@@ -193,7 +193,7 @@ def build_streak_svg(
         sx = 36 + i * 36
         sy = 88
         if is_dark:
-            # 左端(i=0)を三日月(0.18)、右端(i=11)を満月(1.00)として輝面割合を均等補間する
+            # 左端(i=0)を三日月(0.18)、右端(i=11)を満月(1.00)として輝面割合を均等補間する / Interpolate illumination from crescent (0.18) on left to full moon (1.00) on right
             illum = 0.18 + 0.82 * (i / (N_SUNS - 1))
             kind, payload = _build_streak_moon_shape(float(sx), float(sy), illum, r=moon_r)
             suns_base.append(
@@ -285,7 +285,7 @@ def build_streak_svg(
         ""
         if is_dark
         else """
-    <!-- 日輪（8本光線の太陽紋章）共通シンボル -->
+    <!-- 日輪（8本光線の太陽紋章）共通シンボル / Shared 8-ray solar emblem symbol -->
     <g id="streak-sun-icon">
       <circle cx="0" cy="0" r="5"/>
       <line x1="0" y1="-9" x2="0" y2="-6.5"/><line x1="0" y1="6.5" x2="0" y2="9"/>
@@ -294,7 +294,7 @@ def build_streak_svg(
       <line x1="-6.4" y1="6.4" x2="-4.6" y2="4.6"/><line x1="4.6" y1="-4.6" x2="6.4" y2="-6.4"/>
     </g>"""
     )
-    celestial_comment = "<!-- 12連月相（三日月→満月）の暦と波状オーラ発光 -->" if is_dark else "<!-- 12連日輪の暦と波状オーラ発光 -->"
+    celestial_comment = "<!-- 12連月相（三日月→満月）の暦と波状オーラ発光 / 12-phase lunar calendar with wave aura glow -->" if is_dark else "<!-- 12連日輪の暦と波状オーラ発光 / 12-sun calendar with wave aura glow -->"
     glow_group_stroke = 'stroke-width="0.8" stroke-linejoin="round"' if is_dark else 'stroke-width="1.2" stroke-linecap="round"'
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
@@ -305,7 +305,7 @@ def build_streak_svg(
 
 {frame_body}
 
-  <!-- カード見出しと右側ステータス印章 -->
+  <!-- カード見出しと右側ステータス印章 / Card heading and right status seal -->
   <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink, {theme.ink})" letter-spacing="0.8">{title_spans["base"]}</text>
   <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" letter-spacing="0.8" filter="url(#ink-glow)">{title_spans["glow"]}</text>
   <polygon points="0,-4 4,0 0,4 -4,0" transform="translate({star_x}, 27)" fill="{status_color}"/>
@@ -314,7 +314,7 @@ def build_streak_svg(
   </polygon>
   <text x="444" y="31" class="font-scribe-body" font-size="14" font-weight="bold" fill="{status_color}" text-anchor="end">{status_text}</text>
 
-  <!-- メイン指標 -->
+  <!-- メイン指標 / Primary streak metrics -->
   <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, {theme.rubric})">Current: {current} {_unit_days(current)}</text>
   <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, {theme.rubric_glow})" filter="url(#ink-glow)" opacity="0">Current: {current} {_unit_days(current)}<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{s_curr_pre};{s_curr_on};{s_hold};{s_fade};1" dur="{eff_dur:.1f}s" begin="{cycle_begin:.1f}s" repeatCount="indefinite"/></text>
   <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, {theme.ink})" text-anchor="end">Best Record: {longest} {_unit_days(longest)} ({pct:.0f}%)</text>
@@ -328,11 +328,11 @@ def build_streak_svg(
 {suns_glow_block}
   </g>
 
-  <!-- 右端ベスト到達マーカー -->
+  <!-- 右端ベスト到達マーカー / Rightmost best-record threshold marker -->
   <line x1="446" y1="75" x2="446" y2="103" stroke="var(--rubric, {theme.rubric})" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.75"/>
   <text x="446" y="113" class="font-scribe-body" font-size="12" font-style="italic" fill="var(--rubric, {theme.rubric})" text-anchor="end">Best</text>
 
-  <!-- 下部2区画（完全透過のまま細枠と四隅ドットのみを描画する） -->
+  <!-- 下部2区画（完全透過のまま細枠と四隅ドットのみを描画する） / Bottom two panels (transparent background with thin frames and corner dots) -->
   <polygon points="22,124 224,124 224,174 22,174" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.8" stroke-opacity="0.55"/>
   <circle cx="22" cy="124" r="1.2" fill="var(--rubric, {theme.rubric})"/><circle cx="224" cy="124" r="1.2" fill="var(--rubric, {theme.rubric})"/>
   <circle cx="22" cy="174" r="1.2" fill="var(--rubric, {theme.rubric})"/><circle cx="224" cy="174" r="1.2" fill="var(--rubric, {theme.rubric})"/>

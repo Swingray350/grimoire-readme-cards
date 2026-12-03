@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマのバナー（両端の日次星座魔法陣・月相／太陽魔法陣）SVG レンダラー。"""
+"""魔導書（magic）テーマのバナー（両端の日次星座魔法陣・月相／太陽魔法陣）SVG レンダラー / Grimoire banner SVG renderer with daily zodiac and moon/sun sigils."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from grimoire.theme import (
 
 DEFAULT_LAT_DEG = 35.6762
 
-# 両端魔法陣の基準座標と外半径
+# 両端魔法陣の基準座標と外半径 / Anchor coordinates and outer radius for left and right sigils
 LEFT_CX = 76.0
 RIGHT_CX = 724.0
 SIGIL_CY = 80.0
@@ -99,7 +99,7 @@ ZODIAC_GLYPH_PATHS: dict[str, str] = {
     ),
 }
 
-# 中央正六角形内（r <= 23.0）に収まる12星座星図データ: (stars, alpha_idx, edges)
+# 中央正六角形内（r <= 23.0）に収まる12星座星図データ: (stars, alpha_idx, edges) / 12 zodiac star maps fitted inside the central hexagon (r <= 23.0): (stars, alpha_idx, edges)
 ZODIAC_CONSTELLATIONS: dict[
     str,
     tuple[list[tuple[float, float]], int, list[tuple[int, int]]],
@@ -279,7 +279,7 @@ ZODIAC_CONSTELLATIONS: dict[
 
 
 def datetime_to_jd(dt_utc: datetime) -> float:
-    """UTC の datetime をユリウス日（JD）へ変換する。"""
+    """UTC の datetime をユリウス日（JD）へ変換する / Convert a UTC datetime into Julian Day (JD)."""
     if dt_utc.tzinfo is None:
         raise ValueError("dt_utc must be timezone-aware UTC datetime.")
     u = dt_utc.astimezone(timezone.utc)
@@ -295,7 +295,7 @@ def datetime_to_jd(dt_utc: datetime) -> float:
 
 
 def jd_to_datetime_utc(jd: float) -> datetime:
-    """ユリウス日（JD）を UTC の datetime へ変換する。"""
+    """ユリウス日（JD）を UTC の datetime へ変換する / Convert a Julian Day (JD) into a UTC datetime."""
     z_f = jd + 0.5
     z = int(math.floor(z_f))
     f = z_f - z
@@ -320,7 +320,7 @@ def jd_to_datetime_utc(jd: float) -> datetime:
 
 
 def jde_true_phase(k: float) -> float:
-    """Jean Meeus Ch. 49 に基づき、lunation k（整数=新月, 半整数=満月）の正確な時刻（UTC相当JD）を返す。"""
+    """Jean Meeus Ch. 49 に基づき、lunation k（整数=新月, 半整数=満月）の正確な時刻（UTC相当JD）を返す / Return accurate phase time (JD UTC) for lunation k (int=new, half-int=full) per Jean Meeus Ch. 49."""
     t = k / 1236.85
     t2 = t * t
     t3 = t2 * t
@@ -425,7 +425,7 @@ def jde_true_phase(k: float) -> float:
 
 
 def compute_lunar_info(target_date: date, tz_offset_hours: float = 0.0) -> tuple[float, int, date]:
-    """指定日（対象タイムゾーン夜 21:00基準）の月相 phase (0..1)、満月までの夜数、次の満月日を返す。"""
+    """指定日（対象タイムゾーン夜 21:00基準）の月相 phase (0..1)、満月までの夜数、次の満月日を返す / Compute lunar phase (0..1), nights to next full moon, and next full moon date (21:00 local reference)."""
     tz_info = timezone(timedelta(hours=tz_offset_hours))
     obs_local = datetime(target_date.year, target_date.month, target_date.day, 21, 0, 0, tzinfo=tz_info)
     obs_jd = datetime_to_jd(obs_local.astimezone(timezone.utc))
@@ -462,7 +462,7 @@ def compute_lunar_info(target_date: date, tz_offset_hours: float = 0.0) -> tuple
 
 
 def get_zodiac_for_date(target_date: date) -> str:
-    """日付に対応する黄道12星座キーを返す。"""
+    """日付に対応する黄道12星座キーを返す / Return the zodiac sign key corresponding to the given date."""
     md = (target_date.month, target_date.day)
     if (3, 21) <= md <= (4, 19):
         return "aries"
@@ -490,7 +490,7 @@ def get_zodiac_for_date(target_date: date) -> str:
 
 
 def _pentagram_points(cx: float, cy: float, r_out: float = 4.6, r_in: float = 1.9) -> str:
-    """指定中心に正五芒星（10頂点）の polygon points 文字列を生成する。"""
+    """指定中心に正五芒星（10頂点）の polygon points 文字列を生成する / Generate SVG polygon points string for a 10-vertex pentagram at (cx, cy)."""
     pts: list[str] = []
     for i in range(10):
         ang = math.radians(-90.0 + i * 36.0)
@@ -500,7 +500,7 @@ def _pentagram_points(cx: float, cy: float, r_out: float = 4.6, r_in: float = 1.
 
 
 def _triangle_points(radius: float, start_deg: float) -> str:
-    """指定半径と開始角で正三角形の polygon points 文字列を返す。"""
+    """指定半径と開始角で正三角形の polygon points 文字列を返す / Return SVG polygon points string for an equilateral triangle at radius and start angle."""
     pts: list[str] = []
     for i in range(3):
         ang = math.radians(start_deg + i * 120.0)
@@ -509,7 +509,7 @@ def _triangle_points(radius: float, start_deg: float) -> str:
 
 
 def _build_inter_circle_arcs_path(r_arc: float, r_center: float = 58.0, r_small: float = 8.0) -> str:
-    """12個の小円を横切らない外周補助円弧（隣り合う小円間の12区間）パス文字列を返す。"""
+    """12個の小円を横切らない外周補助円弧（隣り合う小円間の12区間）パス文字列を返す / Build SVG arc segments spanning between the 12 zodiac medallions without intersecting them."""
     cos_delta = (r_center * r_center + r_arc * r_arc - r_small * r_small) / (2.0 * r_center * r_arc)
     cos_delta = max(-1.0, min(1.0, cos_delta))
     delta_deg = math.degrees(math.acos(cos_delta))
@@ -530,7 +530,7 @@ def _fit_constellation_to_hex(
     stars: list[tuple[float, float]],
     alpha_idx: int,
 ) -> list[tuple[float, float]]:
-    """星座星図を中央揃えし、正六角形（内接円半径 HEX_INNER_LIMIT）内へ余白付きで拡大配置する。"""
+    """星座星図を中央揃えし、正六角形（内接円半径 HEX_INNER_LIMIT）内へ余白付きで拡大配置する / Center and uniformly scale constellation stars inside the central hexagon with margin."""
     xs = [s[0] for s in stars]
     ys = [s[1] for s in stars]
     cx = 0.5 * (min(xs) + max(xs))
@@ -562,7 +562,7 @@ def _fit_constellation_to_hex(
 
 
 def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
-    """左側：12小円（12星座記号）＋二重線六芒星＋中央星座星図（α星五芒星・他星丸）を構築する。"""
+    """左側：12小円（12星座記号）＋二重線六芒星＋中央星座星図（α星五芒星・他星丸）を構築する / Build left zodiac sigil: 12 sign medallions, double hexagram, and active star chart."""
     t = get_theme(theme_key)
     arcs_outer = _build_inter_circle_arcs_path(63.0)
     arcs_inner = _build_inter_circle_arcs_path(53.0)
@@ -643,24 +643,24 @@ def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
     base_stars_str = "\n".join(base_star_elems)
     glow_stars_str = "\n".join(glow_star_elems)
 
-    return f"""  <!-- 左側：12星座魔法陣（外周リング時計回り120秒＋中央に今日の星座星図 {active_sign}） -->
+    return f"""  <!-- 左側：12星座魔法陣（外周リング時計回り120秒＋中央に今日の星座星図 {active_sign}） / Left: 12-zodiac sigil (120s CW outer ring, active star chart: {active_sign}) -->
   <g transform="translate({LEFT_CX:.0f}, {SIGIL_CY:.0f})">
     <g>
       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="120s" repeatCount="indefinite"/>
-      <!-- 外枠二重円（r=66, r=50）と小円を避ける二重補助円弧（r=63, r=53） -->
+      <!-- 外枠二重円（r=66, r=50）と小円を避ける二重補助円弧（r=63, r=53） / Outer double rings (r=66, r=50) and inter-medallion arcs (r=63, r=53) -->
       <circle cx="0" cy="0" r="66.0" fill="none" stroke="var(--ink, {t.ink})" stroke-width="1.3" stroke-opacity="0.88"/>
       <circle cx="0" cy="0" r="50.0" fill="none" stroke="var(--rubric, {t.rubric})" stroke-width="0.95" stroke-opacity="0.82"/>
       <path d="{arcs_outer}" fill="none" stroke="var(--ink, {t.ink})" stroke-width="0.75" stroke-opacity="0.65"/>
       <path d="{arcs_inner}" fill="none" stroke="var(--ink, {t.ink})" stroke-width="0.75" stroke-opacity="0.65"/>
-      <!-- 二重線六芒星（小円に接しつつ侵入しない平行オフセット） -->
+      <!-- 二重線六芒星（小円に接しつつ侵入しない平行オフセット） / Double-lined hexagram tangent to medallions without overlap -->
       <polygon points="{tri_up_out}" fill="none" stroke="var(--ink, {t.ink})" stroke-width="1.25" stroke-linejoin="round" stroke-opacity="0.90"/>
       <polygon points="{tri_dn_out}" fill="none" stroke="var(--ink, {t.ink})" stroke-width="1.25" stroke-linejoin="round" stroke-opacity="0.90"/>
       <polygon points="{tri_up_in}" fill="none" stroke="var(--rubric, {t.rubric})" stroke-width="0.85" stroke-linejoin="round" stroke-opacity="0.85"/>
       <polygon points="{tri_dn_in}" fill="none" stroke="var(--rubric, {t.rubric})" stroke-width="0.85" stroke-linejoin="round" stroke-opacity="0.85"/>
-      <!-- 12個の小円と時計回り12星座記号 -->
+      <!-- 12個の小円と時計回り12星座記号 / 12 zodiac medallions arranged clockwise -->
 {circles_str}
     </g>
-    <!-- 中央星図（α星＝五芒星、その他＝丸、星座線） -->
+    <!-- 中央星図（α星＝五芒星、その他＝丸、星座線） / Central star chart (pentagram alpha star, circles, edges) -->
     <g>
 {edges_str}
 {base_stars_str}
@@ -673,7 +673,7 @@ def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
 
 
 def _build_moon_lit_element(phase: float, r: float = 32.0) -> tuple[str, str]:
-    """月相 phase (0..1) に対応する輝面形状要素の種別('none'|'circle'|'path')と描画文字列データを返す。"""
+    """月相 phase (0..1) に対応する輝面形状要素の種別('none'|'circle'|'path')と描画文字列データを返す / Return lunar lit shape kind ('none', 'circle', or 'path') and SVG geometry for phase (0..1)."""
     illum = 0.5 * (1.0 - math.cos(2.0 * math.pi * phase))
     if illum < 0.015:
         return "none", ""
@@ -699,7 +699,7 @@ def _build_moon_lit_element(phase: float, r: float = 32.0) -> tuple[str, str]:
 
 
 def _build_ring_ornaments_6h(rubric: str) -> str:
-    """右魔法陣の6時位置（テキスト下部空き領域）に対称配置する朱色ドット＋極小ダイヤを返す。"""
+    """右魔法陣の6時位置（テキスト下部空き領域）に対称配置する朱色ドット＋極小ダイヤを返す / Return symmetrical rubric dots and micro-diamond at 6 o'clock of the right sigil."""
     ornaments: list[str] = []
     for deg in (76.0, 104.0):
         ang = math.radians(deg)
@@ -720,7 +720,7 @@ def _compute_solar_metrics(
     lat_deg: float = DEFAULT_LAT_DEG,
     tz_offset_hours: float = 0.0,
 ) -> tuple[float, float, float, float]:
-    """指定日の(太陽黄経°, 赤緯°, 南中高度°, 日照時間[h])を指定緯度・タイムゾーン基準で返す。"""
+    """指定日の(太陽黄経°, 赤緯°, 南中高度°, 日照時間[h])を指定緯度・タイムゾーン基準で返す / Compute solar longitude, declination, meridian altitude, and daylight hours for date/latitude/timezone."""
     tz_info = timezone(timedelta(hours=tz_offset_hours))
     obs_local = datetime(target_date.year, target_date.month, target_date.day, 12, 0, 0, tzinfo=tz_info)
     n = datetime_to_jd(obs_local.astimezone(timezone.utc)) - 2451545.0
@@ -748,11 +748,11 @@ def compute_solar_info(
     lat_deg: float = DEFAULT_LAT_DEG,
     tz_offset_hours: float = 0.0,
 ) -> tuple[float, float, float, int, str]:
-    """指定日の太陽情報(赤緯°, 南中高度°, 日照時間[h], 次至点/分点までの日数, イベント名)を返す。"""
+    """指定日の太陽情報(赤緯°, 南中高度°, 日照時間[h], 次至点/分点までの日数, イベント名)を返す / Compute solar info including declination, altitude, daylight hours, and days to next solstice/equinox."""
     cur_lam, decl_deg, alt_deg, daylight_hours = _compute_solar_metrics(target_date, lat_deg, tz_offset_hours)
     prev_lam = _compute_solar_metrics(target_date - timedelta(days=1), lat_deg, tz_offset_hours)[0]
 
-    # 南半球でも分かりやすいよう標準の天文学イベント名（3月/6月/9月/12月分至点）を使用する
+    # 南半球でも分かりやすいよう標準の天文学イベント名（3月/6月/9月/12月分至点）を使用する / Use standard astronomical solstice/equinox checkpoint names (Mar/Jun/Sep/Dec)
     checkpoints = (
         (0.0, "vernal equinox"),
         (90.0, "summer solstice"),
@@ -785,8 +785,8 @@ def compute_solar_info(
 
 
 def _compute_sun_geometry(decl_deg: float, alt_deg: float, lat_deg: float = DEFAULT_LAT_DEG) -> tuple[float, float, float, float]:
-    """南中高度位置と季節・日照パワーに応じた(sun_y, r_core, r_long, r_short)を返す。"""
-    # 南半球では北半球と季節位相が反転するため赤緯の符号を合わせる
+    """南中高度位置と季節・日照パワーに応じた(sun_y, r_core, r_long, r_short)を返す / Map solar altitude and seasonal declination to (sun_y, r_core, r_long, r_short)."""
+    # 南半球では北半球と季節位相が反転するため赤緯の符号を合わせる / Flip declination sign for southern hemisphere seasonal sizing
     signed_decl = decl_deg if lat_deg >= 0.0 else -decl_deg
     power = max(0.0, min(1.0, (signed_decl + 23.44) / 46.88))
     alt_norm = max(0.0, min(1.0, (alt_deg - 15.0) / 68.0))
@@ -810,7 +810,7 @@ def _sun_rays_svg(
     core_fill_opacity: str,
     ray_width: float,
 ) -> str:
-    """指定中心に太陽コア円と長短交互の放射光線SVG要素群を生成する。"""
+    """指定中心に太陽コア円と長短交互の放射光線SVG要素群を生成する / Generate solar disc circle and alternating long/short radial rays centered at (cx, cy)."""
     elems: list[str] = []
     total = n_pairs * 2
     for i in range(total):
@@ -837,7 +837,7 @@ def _build_right_sun_sigil(
     lat_deg: float = DEFAULT_LAT_DEG,
     tz_offset_hours: float = 0.0,
 ) -> str:
-    """右側：太陽高度＆日照アーク＋季節日輪魔法陣（南中頂点固定＋常時発光）を構築する。"""
+    """右側：太陽高度＆日照アーク＋季節日輪魔法陣（南中頂点固定＋常時発光）を構築する / Build right solar astrolabe sigil with noon-fixed glowing sun, daylight arc, and seasonal ring."""
     t = get_theme(theme_key)
     decl_deg, alt_deg, daylight_hours, days_until_event, event_name = compute_solar_info(
         target_date, lat_deg=lat_deg, tz_offset_hours=tz_offset_hours
@@ -902,7 +902,7 @@ def _build_right_sun_sigil(
         ray_width=1.00,
     )
 
-    return f"""  <!-- 右側：太陽高度＆日照アーク＋季節日輪魔法陣（外周反時計回り120秒＋南中頂点固定太陽） -->
+    return f"""  <!-- 右側：太陽高度＆日照アーク＋季節日輪魔法陣（外周反時計回り120秒＋南中頂点固定太陽） / Right: Solar altitude & daylight arc astrolabe (120s CCW ring, steady noon sun) -->
   <g transform="translate({RIGHT_CX:.0f}, {SIGIL_CY:.0f})">
     <g>
       <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="120s" repeatCount="indefinite"/>
@@ -935,7 +935,7 @@ def _build_right_sun_sigil(
 
 
 def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int) -> str:
-    """右側：二重円＋円周カウントダウン銘文＋今日の月相シルエットを構築する。"""
+    """右側：二重円＋円周カウントダウン銘文＋今日の月相シルエットを構築する / Build right lunar sigil with double ring, full-moon countdown inscription, and today's moon phase."""
     t = get_theme(theme_key)
     unit = "night" if nights_until_full == 1 else "nights"
     ring_text = f"{nights_until_full} more {unit} until the full moon"
@@ -991,7 +991,7 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
         for x, y, r in stardust
     )
 
-    return f"""  <!-- 右側：月相と満月カウントダウン魔法陣（外周リング反時計回り120秒＋中央に今日の月相） -->
+    return f"""  <!-- 右側：月相と満月カウントダウン魔法陣（外周リング反時計回り120秒＋中央に今日の月相） / Right: Moon phase & full-moon countdown sigil (120s CCW ring, current lunar phase) -->
   <g transform="translate({RIGHT_CX:.0f}, {SIGIL_CY:.0f})">
     <g>
       <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="120s" repeatCount="indefinite"/>
@@ -1013,7 +1013,7 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
 
 
 def _fit_title_font_size(title: str) -> float:
-    """中央魔法陣間に美しく収まるようタイトル文字数・推定幅に応じてフォントサイズを調整する。"""
+    """中央魔法陣間に美しく収まるようタイトル文字数・推定幅に応じてフォントサイズを調整する / Auto-scale banner title font size so text fits comfortably between the two sigils."""
     base_size = 56.0
     est = estimate_text_width(title, base_size, "head") + max(0, len(title) - 1) * 2.0
     max_width = 430.0
@@ -1033,7 +1033,7 @@ def build_banner_svg(
     lat_deg: float = DEFAULT_LAT_DEG,
     target_date: date | None = None,
 ) -> str:
-    """カスタマイズ可能な魔導書バナー SVG を生成する（12星座＋月相/太陽魔法陣）。"""
+    """カスタマイズ可能な魔導書バナー SVG を生成する（12星座＋月相/太陽魔法陣） / Build a customizable grimoire banner SVG with daily zodiac and lunar/solar sigils."""
     safe_theme = normalize_theme(theme_key)
     t = get_theme(safe_theme)
 
@@ -1108,7 +1108,7 @@ def build_banner_svg(
       <stop offset="78%" stop-color="{t.rubric}" stop-opacity="0.7"/>
       <stop offset="100%" stop-color="{t.rubric}" stop-opacity="0"/>
     </linearGradient>
-    <!-- 右魔法陣の二重円（r=50..66）間に文字を配する円周パス（6時始点・12時中央） -->
+    <!-- 右魔法陣の二重円（r=50..66）間に文字を配する円周パス（6時始点・12時中央） / Circular text path (radius 54.5, centered at 12 o'clock) between right ring borders -->
     <path id="banner-moon-ring" d="M 0,54.5 A 54.5,54.5 0 1,1 0.01,54.5 Z"/>
   </defs>
 
@@ -1132,7 +1132,7 @@ def build_banner_svg(
 
 {right_sigil}
 
-  <!-- 中央タイポグラフィ（通常色ベース＋高輝度2段グロー発光レイヤー） -->
+  <!-- 中央タイポグラフィ（通常色ベース＋高輝度2段グロー発光レイヤー） / Center typography (base ink layer plus dual aura glow layer) -->
 {sub_base_el}  <text x="400" y="96" text-anchor="middle" class="font-scribe-head" font-size="{title_size}" font-weight="bold" fill="var(--ink, {t.ink})" letter-spacing="2">{title_spans["base"]}</text>
 {footer_el}{sub_glow_el}  <text x="400" y="96" text-anchor="middle" class="font-scribe-head" font-size="{title_size}" font-weight="bold" fill="var(--ink-glow, {t.ink_glow})" letter-spacing="2" filter="url(#ink-glow)">{title_spans["glow"]}</text>
 </svg>

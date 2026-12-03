@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマのスキル分類カード（Arcane Arts・波線＋中括弧リスト）SVGレンダラー。"""
+"""魔導書（magic）テーマのスキル分類カード（Arcane Arts・波線＋中括弧リスト）SVGレンダラー / Grimoire Arts card SVG renderer (rubric category, wave, curly brace list)."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def build_arts_svg(
     subtitle: str = "",
     width: int = 500,
 ) -> str:
-    """朱インク見出し・波線・手書き風中括弧・内容テキストを備えた Arts 記述カード SVG を生成する。"""
+    """朱インク見出し・波線・手書き風中括弧・内容テキストを備えた Arts 記述カード SVG を生成する / Build an Arts writing card SVG with rubric categories, wave connectors, braces, and items."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     resolved_w = max(460, min(800, int(width)))
@@ -62,7 +62,7 @@ def build_arts_svg(
         header_block = ""
         body_y = 4
 
-    # 左側カテゴリ名の最大推定幅から中括弧の共通X座標を決める
+    # 左側カテゴリ名の最大推定幅から中括弧の共通X座標を決める / Align shared curly brace X dynamically from the widest left category label
     max_left_w = max(estimate_text_width(left, 22.0, "head") for left, _ in rows)
     brace_x = int(round(max(200.0, min(260.0, 12.0 + max_left_w + 34.0))))
     right_x = brace_x + 22
@@ -133,7 +133,7 @@ def build_arts_svg(
 {common_defs}{extra_defs_str}
   </defs>
 
-{header_block}  <!-- 本体：魔術系統・波線中括弧リストカード -->
+{header_block}  <!-- 本体：魔術系統・波線中括弧リストカード / Body: Category wave-and-brace list card -->
   <g transform="translate(0, {body_y})">
 {rows_str}{glow_str}
   </g>

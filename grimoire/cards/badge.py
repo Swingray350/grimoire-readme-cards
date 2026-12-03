@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマのリンクバッジ（1文字目朱インク＋順次発光）SVG レンダラー。"""
+"""魔導書（magic）テーマのリンクバッジ（1文字目朱インク＋順次発光）SVG レンダラー / Grimoire link badge SVG renderer (rubric initial and sequential glow)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def build_badge_svg(
     width: int | None = None,
     delay: float = 0.6,
 ) -> str:
-    """古写本風の上下細罫線・左右クロス印章・頭文字朱インク発光を備えたリンクバッジ SVG を生成する。"""
+    """古写本風の上下細罫線・左右クロス印章・頭文字朱インク発光を備えたリンクバッジ SVG を生成する / Build a manuscript-styled link badge SVG with top/bottom rules, side crosses, and glowing initial."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     safe_label = clean_text(label, default="GitHub", max_len=24)
@@ -38,7 +38,7 @@ def build_badge_svg(
     left_cross_x = 14.0
     right_cross_x = float(resolved_w - 14)
 
-    # 頭文字のみ朱インク太字、残りを古書インクで文字単位に順次発光させる（1行連結必須）
+    # 頭文字のみ朱インク太字、残りを古書インクで文字単位に順次発光させる（1行連結必須） / Highlight initial letter in bold rubric and rest in antique ink on one unbroken line
     non_space_count = max(1, sum(1 for ch in safe_label if ch != " "))
     start_sec = 0.30
     char_step = 0.08

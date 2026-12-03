@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマの使用言語 天体軌道図（オーラリー）SVG レンダラー。"""
+"""魔導書（magic）テーマの使用言語 天体軌道図（オーラリー）SVG レンダラー / Grimoire Top Languages celestial orrery SVG renderer."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from grimoire.theme import (
     normalize_theme,
 )
 
-# ?demo=true 時に使用するサンプル言語統計
+# ?demo=true 時に使用するサンプル言語統計 / Sample language byte counts used for ?demo=true mode
 DEMO_LANGS: dict[str, int] = {
     "Python": 5400,
     "C++": 2800,
@@ -30,7 +30,7 @@ def aggregate_languages(
     max_slices: int = 5,
     exclude: set[str] | None = None,
 ) -> list[tuple[str, int, float, str]]:
-    """言語バイト数を除外適用後に上位 max_slices 件+Otherへ集約し、(言語名, バイト数, 割合%, カラー)を返す。"""
+    """言語バイト数を除外適用後に上位 max_slices 件+Otherへ集約し、(言語名, バイト数, 割合%, カラー)を返す / Aggregate language bytes after exclusions into top max_slices + Other, returning (name, bytes, pct, color)."""
     exclude_lower = {item.strip().lower() for item in exclude} if exclude else set()
     positive = [
         (name, int(size))
@@ -58,7 +58,7 @@ def aggregate_languages(
 
 
 def _truncate(text: str, max_len: int) -> str:
-    """指定文字数を超えるラベルを省略記号付きで短縮する。"""
+    """指定文字数を超えるラベルを省略記号付きで短縮する / Truncate a label exceeding max_len with an ellipsis."""
     if len(text) <= max_len:
         return text
     return text[: max_len - 1] + "…"
@@ -71,7 +71,7 @@ def build_langs_svg(
     langs_count: int = 5,
     exclude: set[str] | None = None,
 ) -> str:
-    """天体軌道図（オーラリー／惑星運行盤）スタイルの使用言語 SVG を生成する。"""
+    """天体軌道図（オーラリー／惑星運行盤）スタイルの使用言語 SVG を生成する / Build a celestial orrery-style Top Languages SVG."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     width, height = 400, 230
@@ -93,7 +93,7 @@ def build_langs_svg(
     planet_groups: list[str] = []
     for idx, ((_, _, pct, color), r) in enumerate(zip(items, radii)):
         circ = 2.0 * math.pi * r
-        # 各言語の弧長が割合(%)と厳密に一致し合計360°となるよう、最小長クランプを設けずに算出する
+        # 各言語の弧長が割合(%)と厳密に一致し合計360°となるよう、最小長クランプを設けずに算出する / Compute exact arc length from percentage without minimum clamp so total span equals 360 deg
         arc_len = circ * (pct / 100.0)
         is_outer = idx == m - 1
         dash_attr = ' stroke-dasharray="2,3"' if is_outer and pct < 5.0 else ""
@@ -117,7 +117,7 @@ def build_langs_svg(
         else:
             planet_dot = f'    <circle cx="{cx}" cy="{planet_y:.1f}" r="{planet_r:.1f}" fill="{color}"/>'
 
-        # round端の線幅分はみ出しによる角度膨張を防ぐため butt 端を使用する
+        # round端の線幅分はみ出しによる角度膨張を防ぐため butt 端を使用する / Use butt linecap to avoid over-extending arcs by stroke width
         planet_groups.append(
             f'  <g>\n'
             f'    <animateTransform attributeName="transform" type="rotate" from="{start_deg} {cx} {cy}" '
@@ -130,7 +130,7 @@ def build_langs_svg(
 
     _, _, top_pct, _ = items[0]
 
-    # 右側の写本凡例リスト（四芒星マーク＋手書き言語名＋点線リーダー＋割合）
+    # 右側の写本凡例リスト（四芒星マーク＋手書き言語名＋点線リーダー＋割合） / Right manuscript legend list (star marker, language label, dotted leader, percentage)
     start_y = cy - ((m - 1) * 26.0) / 2.0
     legend_elements: list[str] = []
     for idx, (name, _, pct, color) in enumerate(items):
@@ -164,25 +164,25 @@ def build_langs_svg(
 
 {frame_body}
 
-  <!-- カード見出し（順次発光） -->
+  <!-- カード見出し（順次発光） / Card heading (sequential glow) -->
   <text x="22" y="34" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--ink, {theme.ink})" letter-spacing="0.8">{title_spans["base"]}</text>
   <text x="22" y="34" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" letter-spacing="0.8" filter="url(#ink-glow)">{title_spans["glow"]}</text>
   <text x="378" y="32" text-anchor="end" class="font-scribe-body" font-size="14" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">Language Share</text>
 
-  <!-- 天球基準十字線と軌道円 -->
+  <!-- 天球基準十字線と軌道円 / Celestial crosshairs and orbital rings -->
   <line x1="{cx}" y1="54" x2="{cx}" y2="206" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.5" stroke-opacity="0.35"/>
   <line x1="32" y1="{cy}" x2="184" y2="{cy}" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.5" stroke-opacity="0.35"/>
 {orbits_block}
 
-  <!-- 公転する言語軌道弧と惑星群 -->
+  <!-- 公転する言語軌道弧と惑星群 / Revolving language orbital arcs and planets -->
 {planets_block}
 
-  <!-- 中央太陽コア（最多言語サマリー＋呼吸発光） -->
+  <!-- 中央太陽コア（最多言語サマリー＋呼吸発光） / Central solar core (top language share with breathing glow) -->
   <circle cx="{cx}" cy="{cy}" r="15" fill="none" stroke="{theme.pigments[1]}" stroke-width="1.0" stroke-opacity="0.72"/>
   <text x="{cx}" y="{cy + 4}" class="font-scribe-num" font-size="14.5" font-weight="bold" fill="var(--ink, {theme.ink})" text-anchor="middle">{top_pct:.0f}%</text>
   <text x="{cx}" y="{cy + 4}" class="font-scribe-num" font-size="14.5" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" text-anchor="middle" filter="url(#ink-glow)" opacity="0">{top_pct:.0f}%<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="7.6s" begin="1.2s" repeatCount="indefinite"/></text>
 
-  <!-- 右側凡例リスト -->
+  <!-- 右側凡例リスト / Right legend list -->
 {legends_block}
 </svg>
 """

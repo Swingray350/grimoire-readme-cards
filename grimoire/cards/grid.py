@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマの機器・アイテム紹介グリッド（クロス印章＋太字＋斜体補足＋下線）SVGレンダラー。"""
+"""魔導書（magic）テーマの機器・アイテム紹介グリッド（クロス印章＋太字＋斜体補足＋下線）SVGレンダラー / Grimoire Grid card SVG renderer (cross sigils, bold titles, italic notes, rules)."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def build_grid_svg(
     subtitle: str = "",
     width: int = 500,
 ) -> str:
-    """クロス印章付き 1列/2列 グリッドカード（使用機材・ツール等）SVG を生成する。"""
+    """クロス印章付き 1列/2列 グリッドカード（使用機材・ツール等）SVG を生成する / Build a 1-column or 2-column Grid writing card SVG with cross sigils and underlined cells."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     resolved_w = max(460, min(800, int(width)))
@@ -145,7 +145,7 @@ def build_grid_svg(
 {common_defs}{extra_defs_str}
   </defs>
 
-{header_block}  <!-- 本体：2列／1列 機器・ツールグリッドカード -->
+{header_block}  <!-- 本体：2列／1列 機器・ツールグリッドカード / Body: 1-column or 2-column tools/items grid card -->
   <g transform="translate(0, {body_y})">
 {cells_str}
   </g>

@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマのプロフィール記述カード（Codex of the Self・二重縦線Key-Value表）SVGレンダラー。"""
+"""魔導書（magic）テーマのプロフィール記述カード（Codex of the Self・二重縦線Key-Value表）SVGレンダラー / Grimoire Codex card SVG renderer (double vertical rail Key-Value table)."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def _build_paired_seq_glow(
     hold_sec: float = 2.6,
     fade_sec: float = 0.60,
 ) -> tuple[str, str, str, str, str]:
-    """Key と Value を1本の波として左から右へ連続発光させる base/glow tspan 列を返す。"""
+    """Key と Value を1本の波として左から右へ連続発光させる base/glow tspan 列を返す / Build sequential glow tspans flowing continuously across a Key and Value pair."""
     total_non_space = max(
         1,
         sum(1 for ch in key_text if ch != " ") + sum(1 for ch in val_text if ch != " "),
@@ -85,7 +85,7 @@ def build_codex_svg(
     subtitle: str = "",
     width: int = 500,
 ) -> str:
-    """左端二重縦罫線＋Key·Valueリスト＋任意引用文を備えた Codex 記述カード SVG を生成する。"""
+    """左端二重縦罫線＋Key·Valueリスト＋任意引用文を備えた Codex 記述カード SVG を生成する / Build a Codex writing card SVG with double left rails, Key-Value rows, and optional quote."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     resolved_w = max(420, min(800, int(width)))
@@ -122,7 +122,7 @@ def build_codex_svg(
         header_block = ""
         body_y = 6
 
-    # Key の最大推定幅に応じて中点・値開始 X 座標を動的計算する
+    # Key の最大推定幅に応じて中点・値開始 X 座標を動的計算する / Compute separator dot and value X offsets dynamically from widest Key label
     max_key_w = max(estimate_text_width(k, 20.0, "head") for k, _ in rows)
     dot_x = int(round(max(104.0, min(190.0, 24.0 + max_key_w + 14.0))))
     val_x = dot_x + 16
@@ -204,7 +204,7 @@ def build_codex_svg(
 {common_defs}{extra_defs_str}
   </defs>
 
-{header_block}  <!-- 本体：術者プロフィール・Key-Valueリストカード -->
+{header_block}  <!-- 本体：術者プロフィール・Key-Valueリストカード / Body: Key-Value profile table card -->
   <g transform="translate(0, {body_y})">
     <line x1="8" y1="{rail_y1}" x2="8" y2="{rail_y2}" stroke="var(--ink, {theme.ink})" stroke-width="0.9" stroke-opacity="0.75"/>
     <line x1="12" y1="{rail_y1 + 2}" x2="12" y2="{rail_y2 - 2}" stroke="var(--rubric, {theme.rubric})" stroke-width="0.7" stroke-opacity="0.8"/>

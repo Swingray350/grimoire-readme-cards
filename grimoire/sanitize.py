@@ -1,4 +1,4 @@
-"""クエリパラメータ検証・XMLサニタイズ・エラーSVG生成・SVG構造検証ユーティリティ。"""
+"""クエリパラメータ検証・XMLサニタイズ・エラーSVG生成・SVG構造検証ユーティリティ / Query validation, XML sanitization, error SVG rendering, and SVG validation utilities."""
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from grimoire.theme import (
     normalize_theme,
 )
 
-# GitHub ユーザー名の公式制約（1〜39文字、英数字と単一ハイフン、連続ハイフン禁止、先頭末尾は英数字）
+# GitHub ユーザー名の公式制約（1〜39文字、英数字と単一ハイフン、連続ハイフン禁止、先頭末尾は英数字） / GitHub username rules (1 to 39 chars, alphanumeric and single hyphens, no consecutive/edge hyphens)
 GITHUB_USERNAME_RE = re.compile(r"^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$")
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]")
 _MULTI_SPACE_RE = re.compile(r"\s+")
 
 
 def validate_username(raw: str | None) -> str:
-    """GitHub ユーザー名を検証して正規化済み文字列を返す。不正時は ValueError を送出する。"""
+    """GitHub ユーザー名を検証して正規化済み文字列を返す。不正時は ValueError を送出する / Validate and normalize a GitHub username; raise ValueError if invalid."""
     if raw is None:
         raise ValueError("Missing required parameter: username")
     candidate = raw.strip()
@@ -32,7 +32,7 @@ def validate_username(raw: str | None) -> str:
 
 
 def clean_text(raw: str | None, default: str = "", max_len: int = 80) -> str:
-    """制御文字・連続空白を除去し、最大文字数以内へ安全に整形する（生の文字を返し描画時にescapeする）。"""
+    """制御文字・連続空白を除去し、最大文字数以内へ安全に整形する（生の文字を返し描画時にescapeする） / Strip control chars, collapse spaces, and truncate to max_len (raw text escaped at render time)."""
     if raw is None:
         return default
     cleaned = _CONTROL_CHARS_RE.sub("", raw)
@@ -47,7 +47,7 @@ def clean_text(raw: str | None, default: str = "", max_len: int = 80) -> str:
 
 
 def parse_int_param(raw: str | None, default: int, min_val: int, max_val: int) -> int:
-    """整数クエリをパースし、[min_val, max_val] の範囲へクランプする。"""
+    """整数クエリをパースし、[min_val, max_val] の範囲へクランプする / Parse an integer query parameter and clamp it to [min_val, max_val]."""
     if raw is None or not raw.strip():
         return default
     try:
@@ -58,7 +58,7 @@ def parse_int_param(raw: str | None, default: int, min_val: int, max_val: int) -
 
 
 def parse_float_param(raw: str | None, default: float, min_val: float, max_val: float) -> float:
-    """浮動小数点クエリをパースし、有限値かつ [min_val, max_val] の範囲へクランプする。"""
+    """浮動小数点クエリをパースし、有限値かつ [min_val, max_val] の範囲へクランプする / Parse a finite float query parameter and clamp it to [min_val, max_val]."""
     if raw is None or not raw.strip():
         return default
     try:
@@ -71,7 +71,7 @@ def parse_float_param(raw: str | None, default: float, min_val: float, max_val: 
 
 
 def parse_bool_param(raw: str | None, default: bool = False) -> bool:
-    """真偽値クエリ（true/1/yes/on 等）を bool に変換する。"""
+    """真偽値クエリ（true/1/yes/on 等）を bool に変換する / Parse a boolean query parameter (true/1/yes/on, etc.) into bool."""
     if raw is None or not raw.strip():
         return default
     norm = raw.strip().lower()
@@ -88,7 +88,7 @@ def parse_items(
     max_left: int = 32,
     max_right: int = 64,
 ) -> list[tuple[str, str]]:
-    """繰り返し指定された item=Left|Right（または Left::Right）を安全にパースする。"""
+    """繰り返し指定された item=Left|Right（または Left::Right）を安全にパースする / Safely parse repeated item=Left|Right (or Left::Right) query parameters."""
     parsed: list[tuple[str, str]] = []
     for raw in raw_list:
         if len(parsed) >= max_items:
@@ -111,7 +111,7 @@ def parse_items(
 
 
 def parse_glow_indices(raw: str | None, count: int, default_indices: set[int]) -> set[int]:
-    """発光対象行インデックス指定（all / none / 0,1,3）を解釈して集合で返す。"""
+    """発光対象行インデックス指定（all / none / 0,1,3）を解釈して集合で返す / Parse glow row selection (all, none, or 0-based indices like 0,1,3) into a set."""
     if count <= 0:
         return set()
     if raw is None or not raw.strip():
@@ -136,7 +136,7 @@ def parse_glow_indices(raw: str | None, count: int, default_indices: set[int]) -
 
 
 def validate_svg(svg_text: str) -> None:
-    """生成済み SVG に <rect> 要素が含まれないこと、かつ XML として妥当であることを検証する。"""
+    """生成済み SVG に <rect> 要素が含まれないこと、かつ XML として妥当であることを検証する / Verify generated SVG has no <rect> elements and parses cleanly as valid XML."""
     stripped = re.sub(r"<!--[\s\S]*?-->", "", svg_text)
     if re.search(r"<rect\b", stripped):
         raise ValueError("Generated SVG must remain transparent without <rect> elements.")
@@ -144,7 +144,7 @@ def validate_svg(svg_text: str) -> None:
 
 
 def _wrap_message(message: str, max_chars: int = 56) -> tuple[str, str]:
-    """エラーメッセージを最大2行に分割する。"""
+    """エラーメッセージを最大2行に分割する / Split an error message into at most two display lines."""
     clean_msg = clean_text(message, default="An unexpected arcane disturbance occurred.", max_len=max_chars * 2)
     if len(clean_msg) <= max_chars:
         return clean_msg, ""
@@ -163,7 +163,7 @@ def build_error_svg(
     width: int = 470,
     height: int = 136,
 ) -> str:
-    """README上で画像破損を起こさないための魔導書風エラー通知SVGを生成する（<rect>不使用）。"""
+    """README上で画像破損を起こさないための魔導書風エラー通知SVGを生成する（<rect>不使用） / Build a grimoire-styled transparent error notice SVG (no <rect>) to avoid broken README images."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     common_defs = build_common_defs(safe_theme)
@@ -188,7 +188,7 @@ def build_error_svg(
 
 {frame_body}
 
-  <!-- 警告印章とエラー内容 -->
+  <!-- 警告印章とエラー内容 / Warning sigil and error details -->
   <polygon points="0,-6 6,0 0,6 -6,0" transform="translate(30, 38)" fill="none" stroke="var(--rubric, {theme.rubric})" stroke-width="1.2"/>
   <circle cx="30" cy="38" r="1.6" fill="var(--rubric-glow, {theme.rubric_glow})"/>
   <text x="44" y="44" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--rubric, {theme.rubric})">{safe_title}</text>

@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマの章見出し（Chapter Heading）SVG レンダラー。"""
+"""魔導書（magic）テーマの章見出し（Chapter Heading）SVG レンダラー / Grimoire chapter heading SVG renderer."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def build_heading_svg(
     subtitle: str = "tabulae observationum",
     width: int | None = None,
 ) -> str:
-    """ローマ数字と順次発光タイトル・ラテン語副題を備えた章見出し SVG を生成する。"""
+    """ローマ数字と順次発光タイトル・ラテン語副題を備えた章見出し SVG を生成する / Build a chapter heading SVG with Roman numeral, glowing title, and italic subtitle."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
 

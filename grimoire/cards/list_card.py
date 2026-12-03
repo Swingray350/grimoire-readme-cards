@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマの目次・制作一覧カード（ローマ数字＋点線リーダー＋右端タグ）SVGレンダラー。"""
+"""魔導書（magic）テーマの目次・制作一覧カード（ローマ数字＋点線リーダー＋右端タグ）SVGレンダラー / Grimoire List card SVG renderer (Roman numerals, dotted leaders, right-aligned tags)."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def build_list_svg(
     subtitle: str = "",
     width: int = 500,
 ) -> str:
-    """ローマ数字インデックス・点線リーダー・右寄せタグを備えた目次風 List カード SVG を生成する。"""
+    """ローマ数字インデックス・点線リーダー・右寄せタグを備えた目次風 List カード SVG を生成する / Build a table-of-contents List card SVG with Roman numerals, dotted leaders, and tags."""
     safe_theme = normalize_theme(theme_key)
     theme = get_theme(safe_theme)
     resolved_w = max(460, min(800, int(width)))
@@ -179,7 +179,7 @@ def build_list_svg(
 {common_defs}{extra_defs_str}
   </defs>
 
-{header_block}  <!-- 本体：ローマ数字目次・点線リーダー一覧カード -->
+{header_block}  <!-- 本体：ローマ数字目次・点線リーダー一覧カード / Body: Roman-numeral dotted-leader list card -->
   <g transform="translate(0, {body_y})">
 {caption_el}{rows_str}{glow_str}
   </g>

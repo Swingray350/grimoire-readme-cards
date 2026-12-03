@@ -1,4 +1,4 @@
-"""全 13 エンドポイントおよびプレビューギャラリーを処理する HTTP 非依存ルーター。"""
+"""全 13 エンドポイントおよびプレビューギャラリーを処理する HTTP 非依存ルーター / Framework-agnostic HTTP router handling all 13 endpoints and the preview gallery."""
 
 from __future__ import annotations
 
@@ -44,13 +44,13 @@ _CACHE_ERROR = "no-cache, no-store, must-revalidate"
 
 
 def _first(params: dict[str, list[str]], key: str) -> str | None:
-    """クエリ辞書から指定キーの先頭値を返す（存在しなければ None）。"""
+    """クエリ辞書から指定キーの先頭値を返す（存在しなければ None） / Return the first value for a key in parsed query dict, or None if absent."""
     vals = params.get(key)
     return vals[0] if vals else None
 
 
 def _svg_headers(cache_control: str) -> dict[str, str]:
-    """SVG レスポンス向けの共通 HTTP ヘッダー（XSS防止CSP含む）を返す。"""
+    """SVG レスポンス向けの共通 HTTP ヘッダー（XSS防止CSP含む）を返す / Return standard SVG HTTP headers including strict CSP against XSS."""
     return {
         "Content-Type": "image/svg+xml; charset=utf-8",
         "Cache-Control": cache_control,
@@ -60,7 +60,7 @@ def _svg_headers(cache_control: str) -> dict[str, str]:
 
 
 def _resolve_route(path: str, params: dict[str, list[str]]) -> str:
-    """リクエストパスと Vercel rewrite クエリ __card から正規ルート名を決定する。"""
+    """リクエストパスと Vercel rewrite クエリ __card から正規ルート名を決定する / Resolve canonical route name from URL path and Vercel __card rewrite query."""
     card_override = _first(params, "__card")
     if card_override is not None:
         raw = card_override.strip("/").lower()
@@ -80,7 +80,7 @@ def _resolve_route(path: str, params: dict[str, list[str]]) -> str:
 
 
 def _build_home_html(theme_key: str) -> bytes:
-    """全 13 エンドポイントを確認できる軽量・自己完結型プレビューギャラリー HTML を生成する。"""
+    """全 13 エンドポイントを確認できる軽量・自己完結型プレビューギャラリー HTML を生成する / Build a lightweight self-contained HTML preview gallery for all 13 endpoints."""
     is_light = theme_key == "light"
     bg = "#f5efe2" if is_light else "#0d1117"
     fg = "#3a2d21" if is_light else "#c9d1d9"
@@ -184,7 +184,7 @@ def _build_home_html(theme_key: str) -> bytes:
 
 
 def dispatch_request(path: str, query_string: str) -> tuple[int, dict[str, str], bytes]:
-    """パスとクエリ文字列を解釈し、(HTTPステータス, レスポンスヘッダー辞書, 本文バイト列)を返す。"""
+    """パスとクエリ文字列を解釈し、(HTTPステータス, レスポンスヘッダー辞書, 本文バイト列)を返す / Dispatch path and query string, returning (status_code, headers_dict, body_bytes)."""
     params = parse_qs(query_string, keep_blank_values=True)
     theme_key = normalize_theme(_first(params, "theme"))
     route = _resolve_route(path, params)
@@ -219,7 +219,7 @@ def dispatch_request(path: str, query_string: str) -> tuple[int, dict[str, str],
 
 
 def _render_route_svg(route: str, params: dict[str, list[str]], theme_key: str) -> tuple[str, str]:
-    """正規化済みルートに対応する SVG 文字列と Cache-Control 値を生成して返す。"""
+    """正規化済みルートに対応する SVG 文字列と Cache-Control 値を生成して返す / Render the SVG string and Cache-Control header value for a resolved route."""
     is_demo = parse_bool_param(_first(params, "demo"), default=False)
 
     if route == "stats":

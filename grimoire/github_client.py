@@ -1,4 +1,4 @@
-"""標準ライブラリのみで動作する GitHub GraphQL / REST API クライアント。"""
+"""標準ライブラリのみで動作する GitHub GraphQL / REST API クライアント / Zero-dependency GitHub GraphQL and REST API client using Python stdlib only."""
 
 from __future__ import annotations
 
@@ -14,13 +14,13 @@ _USER_AGENT = "grimoire-readme-cards/1.0"
 _GRAPHQL_URL = "https://api.github.com/graphql"
 _REST_BASE = "https://api.github.com"
 
-# 複数トークンをリクエスト毎に分散利用するためのラウンドロビン状態
+# 複数トークンをリクエスト毎に分散利用するためのラウンドロビン状態 / Round-robin state to distribute requests across multiple tokens
 _TOKEN_LOCK = threading.Lock()
 _TOKEN_INDEX = 0
 
 
 class GitHubApiError(RuntimeError):
-    """HTTPステータスとユーザー向けメッセージを保持する GitHub API エラー。"""
+    """HTTPステータスとユーザー向けメッセージを保持する GitHub API エラー / GitHub API exception carrying an HTTP status code and a user-facing message."""
 
     def __init__(self, status_code: int, user_message: str) -> None:
         super().__init__(user_message)
@@ -29,7 +29,7 @@ class GitHubApiError(RuntimeError):
 
 
 def get_tokens() -> list[str]:
-    """環境変数（GH_TOKENS / GH_TOKEN / GITHUB_TOKEN / GH_TOKEN_1..9）から利用可能なトークンを収集する。"""
+    """環境変数（GH_TOKENS / GH_TOKEN / GITHUB_TOKEN / GH_TOKEN_1..9）から利用可能なトークンを収集する / Collect tokens from GH_TOKENS, GH_TOKEN, GITHUB_TOKEN, and GH_TOKEN_1..9."""
     tokens: list[str] = []
     seen: set[str] = set()
 
@@ -53,7 +53,7 @@ def get_tokens() -> list[str]:
 
 
 def _ordered_tokens() -> list[str]:
-    """同時リクエスト時の負荷分散のため、開始位置を回転させたトークンリストを返す。"""
+    """同時リクエスト時の負荷分散のため、開始位置を回転させたトークンリストを返す / Rotate the token list starting offset to balance concurrent requests."""
     global _TOKEN_INDEX
     tokens = get_tokens()
     if len(tokens) <= 1:
@@ -65,7 +65,7 @@ def _ordered_tokens() -> list[str]:
 
 
 def _post_graphql(query: str, variables: dict[str, object], timeout: float = 15.0) -> dict:
-    """GitHub GraphQL API へリクエストを送信し、レート制限時は別トークンへフォールバックする。"""
+    """GitHub GraphQL API へリクエストを送信し、レート制限時は別トークンへフォールバックする / Query GitHub GraphQL API and fall back to the next token on rate limits."""
     tokens = _ordered_tokens()
     if not tokens:
         raise GitHubApiError(
@@ -124,7 +124,7 @@ def _post_graphql(query: str, variables: dict[str, object], timeout: float = 15.
 
 
 def _get_rest_json(url: str, token: str | None = None, timeout: float = 15.0) -> object:
-    """GitHub REST API から JSON を取得する。"""
+    """GitHub REST API から JSON を取得する / Fetch and decode JSON from the GitHub REST API."""
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": _USER_AGENT,
@@ -147,7 +147,7 @@ def _get_rest_json(url: str, token: str | None = None, timeout: float = 15.0) ->
 
 
 def fetch_github_stats(username: str) -> dict[str, int]:
-    """GitHub GraphQL API からプロフィール統計（Stars/Commits/PRs/Issues/Contributed）を取得する。"""
+    """GitHub GraphQL API からプロフィール統計（Stars/Commits/PRs/Issues/Contributed）を取得する / Fetch profile statistics (Stars, Commits, PRs, Issues, Contributed) via GraphQL."""
     query = """
     query($login: String!) {
       user(login: $login) {
@@ -194,14 +194,14 @@ def fetch_github_stats(username: str) -> dict[str, int]:
 
 
 def fetch_language_stats(username: str) -> dict[str, int]:
-    """GitHub API から非フォークリポジトリの言語別バイト数を取得し合算する。"""
+    """GitHub API から非フォークリポジトリの言語別バイト数を取得し合算する / Fetch and sum language byte counts across non-fork owned repositories."""
     if get_tokens():
         return _fetch_langs_graphql(username)
     return _fetch_langs_rest(username)
 
 
 def _fetch_langs_graphql(username: str) -> dict[str, int]:
-    """GraphQL API で所有リポジトリの言語バイト数を一括取得する。"""
+    """GraphQL API で所有リポジトリの言語バイト数を一括取得する / Fetch owned repository language byte counts in bulk via GraphQL."""
     query = """
     query($login: String!) {
       user(login: $login) {
@@ -236,7 +236,7 @@ def _fetch_langs_graphql(username: str) -> dict[str, int]:
 
 
 def _fetch_langs_rest(username: str) -> dict[str, int]:
-    """トークン未設定時のフォールバックとして公開 REST API から言語統計を取得する（上位20件で負荷を抑制）。"""
+    """トークン未設定時のフォールバックとして公開 REST API から言語統計を取得する（上位20件で負荷を抑制） / Fallback to public REST API when no token is configured (capped at top 20 repos)."""
     repos = _get_rest_json(f"{_REST_BASE}/users/{username}/repos?per_page=100&sort=pushed")
     if not isinstance(repos, list):
         return {}
@@ -258,7 +258,7 @@ def _fetch_langs_rest(username: str) -> dict[str, int]:
 
 
 def fetch_recent_days(username: str, days_count: int = 60) -> list[int]:
-    """GitHub GraphQL API から過去 days_count + 1 日分の日別コントリビューション数配列を取得する。"""
+    """GitHub GraphQL API から過去 days_count + 1 日分の日別コントリビューション数配列を取得する / Fetch daily contribution counts for the last days_count + 1 days via GraphQL."""
     needed = max(2, days_count + 1)
     query = """
     query($login: String!) {
@@ -291,7 +291,7 @@ def fetch_recent_days(username: str, days_count: int = 60) -> list[int]:
 
 
 def fetch_contribution_history(username: str) -> tuple[str, list[tuple[str, int]]]:
-    """アカウント作成日と全期間（直近最大15年）の日別コントリビューション数（日付昇順）を取得する。"""
+    """アカウント作成日と全期間（直近最大15年）の日別コントリビューション数（日付昇順）を取得する / Fetch account creation date and sorted daily contributions (up to the most recent 15 years)."""
     created_query = """
     query($login: String!) {
       user(login: $login) {
@@ -308,7 +308,7 @@ def fetch_contribution_history(username: str) -> tuple[str, list[tuple[str, int]
     created_date_str = created_at_str[:10]
     now_utc = datetime.now(timezone.utc)
     end_year = now_utc.year
-    # サーバーレス実行時間制限（10秒）内に確実に完了するよう最大15年分へ制限する
+    # サーバーレス実行時間制限（10秒）内に確実に完了するよう最大15年分へ制限する / Cap history at 15 years to finish safely within serverless timeout limits
     start_year = max(int(created_date_str[:4]), end_year - 14)
     today_str = now_utc.strftime("%Y-%m-%d")
 
