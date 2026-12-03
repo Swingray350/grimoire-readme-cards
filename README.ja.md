@@ -5,8 +5,8 @@
 GitHub プロフィール README 向けの中世魔導書スタイル・完全透過 SVG カード＆ウィジェット生成 API（外部ライブラリ不要の純粋な Python 製・Vercel Serverless Functions 対応）。
 
 <p>
-  <a href="./README.md"><img src="https://img.shields.io/badge/English-English-5c5246?style=for-the-badge" alt="English" /></a>
-  <a href="./README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-%E8%A1%A8%E7%A4%BA%E4%B8%AD-8c2626?style=for-the-badge" alt="日本語" /></a>
+  <a href="./README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-a83232?style=for-the-badge" alt="日本語" /></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-666666?style=for-the-badge" alt="English" /></a>
 </p>
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSwingray350%2Fgrimoire-readme-cards&env=GH_TOKEN&envDescription=GitHub%20Personal%20Access%20Token%20(read-only%20public%20access)%20for%20GraphQL%20GitHub%20stats%20endpoints.&project-name=grimoire-readme-cards)
@@ -64,11 +64,11 @@ GitHub のテーマ設定に合わせて自動切替するには、HTML の `<pi
 
 | エンドポイント | 内容 | 追加パラメータ |
 |---|---|---|
-| `/api/stats` | 五芒星魔力展開陣＆封蝋ランク印章 | `username` *(必須)*, `title` (既定 `GitHub Stats`), `demo=true` |
-| `/api/langs` | 天体軌道図（オーラリー）使用言語割合 | `username` *(必須)*, `title`, `langs_count` (`1`–`5`, 既定 `5`), `exclude` (カンマ区切り除外言語 例: `HTML,CSS`), `demo=true` |
-| `/api/streak` | 12 連月相（`dark`）／12 連太陽（`light`）連続記録 | `username` *(必須)*, `title`, `demo=true` |
-| `/api/daily` | 直近の日別コントリビューション星座グラフ | `username` *(必須)*, `title`, `days` (`30`–`90`, 既定 `60`), `demo=true` |
-| `/api/total` | 北極星（Goal）へ昇る累積彗星軌道 | `username` *(必須)*, `title`, `goal` (任意の目標値), `demo=true` |
+| `/api/stats` | 五芒星魔力展開陣＆封蝋ランク印章 | `username` (必須), `title` (既定 `GitHub Stats`), `demo=true` |
+| `/api/langs` | 天体軌道図（オーラリー）使用言語割合 | `username` (必須), `title`, `langs_count` (`1`–`5`, 既定 `5`), `exclude` (カンマ区切り除外言語 例: `HTML,CSS`), `demo=true` |
+| `/api/streak` | 12 連月相（`dark`）／12 連太陽（`light`）連続記録 | `username` (必須), `title`, `demo=true` |
+| `/api/daily` | 直近の日別コントリビューション星座グラフ | `username` (必須), `title`, `days` (`30`–`90`, 既定 `60`), `demo=true` |
+| `/api/total` | 北極星（Goal）へ昇る累積彗星軌道 | `username` (必須), `title`, `goal` (任意の目標値), `demo=true` |
 
 記述例：
 ```markdown

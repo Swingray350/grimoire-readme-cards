@@ -5,8 +5,8 @@
 Medieval grimoire-style, completely transparent SVG cards &amp; widgets for GitHub profile READMEs — powered by pure Python (zero external dependencies) on Vercel Serverless Functions.
 
 <p>
-  <a href="./README.md"><img src="https://img.shields.io/badge/English-Active-8c2626?style=for-the-badge" alt="English" /></a>
-  <a href="./README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-Japanese-5c5246?style=for-the-badge" alt="日本語" /></a>
+  <a href="./README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-666666?style=for-the-badge" alt="日本語" /></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-a83232?style=for-the-badge" alt="English" /></a>
 </p>
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSwingray350%2Fgrimoire-readme-cards&env=GH_TOKEN&envDescription=GitHub%20Personal%20Access%20Token%20(read-only%20public%20access)%20for%20GraphQL%20GitHub%20stats%20endpoints.&project-name=grimoire-readme-cards)
@@ -64,11 +64,11 @@ Common query parameters supported across SVG endpoints:
 
 | Endpoint | Description | Extra Parameters |
 |---|---|---|
-| `/api/stats` | Pentagram magic circle &amp; wax-seal rank badge | `username` *(required)*, `title` (default `GitHub Stats`), `demo=true` |
-| `/api/langs` | Celestial orrery planetary language chart | `username` *(required)*, `title`, `langs_count` (`1`–`5`, default `5`), `exclude` (comma-separated, e.g. `HTML,CSS`), `demo=true` |
-| `/api/streak` | 12-phase lunar (`dark`) / solar (`light`) streak calendar | `username` *(required)*, `title`, `demo=true` |
-| `/api/daily` | Constellation line chart of recent daily contributions | `username` *(required)*, `title`, `days` (`30`–`90`, default `60`), `demo=true` |
-| `/api/total` | Comet ascent curve toward Polaris goal | `username` *(required)*, `title`, `goal` (custom positive integer target), `demo=true` |
+| `/api/stats` | Pentagram magic circle &amp; wax-seal rank badge | `username` (required), `title` (default `GitHub Stats`), `demo=true` |
+| `/api/langs` | Celestial orrery planetary language chart | `username` (required), `title`, `langs_count` (`1`–`5`, default `5`), `exclude` (comma-separated, e.g. `HTML,CSS`), `demo=true` |
+| `/api/streak` | 12-phase lunar (`dark`) / solar (`light`) streak calendar | `username` (required), `title`, `demo=true` |
+| `/api/daily` | Constellation line chart of recent daily contributions | `username` (required), `title`, `days` (`30`–`90`, default `60`), `demo=true` |
+| `/api/total` | Comet ascent curve toward Polaris goal | `username` (required), `title`, `goal` (custom positive integer target), `demo=true` |
 
 Example:
 ```markdown
