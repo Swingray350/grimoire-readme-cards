@@ -4,6 +4,11 @@
 
 Medieval grimoire-style, completely transparent SVG cards &amp; widgets for GitHub profile READMEs — powered by pure Python (zero external dependencies) on Vercel Serverless Functions.
 
+<p>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-Active-8c2626?style=for-the-badge" alt="English" /></a>
+  <a href="./README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-Japanese-5c5246?style=for-the-badge" alt="日本語" /></a>
+</p>
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSwingray350%2Fgrimoire-readme-cards&env=GH_TOKEN&envDescription=GitHub%20Personal%20Access%20Token%20(read-only%20public%20access)%20for%20GraphQL%20GitHub%20stats%20endpoints.&project-name=grimoire-readme-cards)
 
 </div>
@@ -13,7 +18,7 @@ Medieval grimoire-style, completely transparent SVG cards &amp; widgets for GitH
 ## Features
 
 - **13 endpoints** covering live GitHub stats, celestial banners, chapter headings, social badges, dividers, and **4 fully customizable scriptorium writing styles**.
-- **True dark &amp; light themes** (`?theme=dark` / `?theme=light`) designed with parchment ink, rubric red, amber-gold aura glow, and **zero `&lt;rect&gt;` background boxes** (100% transparent).
+- **True dark &amp; light themes** (`?theme=dark` / `?theme=light`) designed with parchment ink, rubric red, amber-gold aura glow, and **zero `<rect>` background boxes** (100% transparent).
 - **Astronomical precision**: Daily 12-zodiac sigils, Jean Meeus Ch. 49 lunar phase &amp; full-moon countdown (`dark`), and solar altitude &amp; solstice/equinox astrolabe (`light`).
 - **Zero third-party dependencies**: Built purely on the Python standard library.
 
@@ -35,7 +40,7 @@ Because live GitHub GraphQL stats require a `GH_TOKEN`, deploying your own free 
 
 ## Dark / Light Auto-Switching in GitHub README
 
-Use `&lt;picture&gt;` with `prefers-color-scheme` so GitHub automatically switches between the night grimoire and daylight parchment palettes:
+Use `<picture>` with `prefers-color-scheme` so GitHub automatically switches between the night grimoire and daylight parchment palettes:
 
 ```html
 <picture>
@@ -141,7 +146,7 @@ Start the local preview server (opens a full interactive gallery at `http://127.
 python dev_server.py
 ```
 
-Run the full test suite (all 13 endpoints, XML validity, `&lt;rect&gt;` check, `keyTimes` monotonicity, XSS escaping, and live HTTP server probe):
+Run the full test suite (all 13 endpoints, XML validity, `<rect>` check, `keyTimes` monotonicity, XSS escaping, and live HTTP server probe):
 
 ```bash
 python -B -m unittest discover -s tests -v
