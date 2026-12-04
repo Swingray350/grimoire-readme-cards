@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="80" viewBox="0 0 500 80">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #3a2d21;
+        --ink-dim: #6b5b49;
+        --rubric: #8c2626;
+        --ink-glow: #ffebb0;
+        --rubric-glow: #ff6b6b;
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.80 0 0 0 0  0 0.46 0 0 0  0 0 0.08 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="1.05"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.6" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 本体：ローマ数字目次・点線リーダー一覧カード / Body: Roman-numeral dotted-leader list card -->
+  <g transform="translate(0, 4)">
+    <text x="18" y="26" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #3a2d21)"><tspan>M</tspan><tspan>i</tspan><tspan>c</tspan><tspan>r</tspan><tspan>o</tspan><tspan>-</tspan><tspan>O</tspan><tspan>S</tspan> <tspan>K</tspan><tspan>e</tspan><tspan>r</tspan><tspan>n</tspan><tspan>e</tspan><tspan>l</tspan></text>
+    <line x1="158.6" y1="22" x2="408.4" y2="22" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-dasharray="1.5,4" stroke-opacity="0.7"/>
+    <text x="492" y="26" text-anchor="end" class="font-scribe-body" font-size="17" font-style="italic" fill="var(--ink-dim, #6b5b49)">Rust no_std</text>
+
+    <text x="18" y="60" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #3a2d21)"><tspan>S</tspan><tspan>h</tspan><tspan>a</tspan><tspan>d</tspan><tspan>e</tspan><tspan>r</tspan> <tspan>T</tspan><tspan>o</tspan><tspan>y</tspan><tspan>b</tspan><tspan>o</tspan><tspan>x</tspan></text>
+    <line x1="139.6" y1="56" x2="395.1" y2="56" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-dasharray="1.5,4" stroke-opacity="0.7"/>
+    <text x="492" y="60" text-anchor="end" class="font-scribe-body" font-size="17" font-style="italic" fill="var(--ink-dim, #6b5b49)">GLSL ES 3.0</text>
+    <g filter="url(#ink-glow)">
+      <text x="18" y="26" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink-glow, #ffebb0)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0292;0.0729;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>M</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0375;0.0813;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0458;0.0896;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0542;0.0979;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0625;0.1062;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0708;0.1146;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>-</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0792;0.1229;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>O</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0875;0.1313;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>S</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0958;0.1396;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>K</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1042;0.1479;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1125;0.1562;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1208;0.1646;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1292;0.1729;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1375;0.1813;0.3479;0.4104;1" dur="9.6s" begin="0.6s" repeatCount="indefinite"/>l</tspan></text>
+      <text x="18" y="60" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink-glow, #ffebb0)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0292;0.0729;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0375;0.0813;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0458;0.0896;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0542;0.0979;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>d</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0625;0.1062;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0708;0.1146;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>r</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0792;0.1229;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>T</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0875;0.1313;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0958;0.1396;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>y</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1042;0.1479;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>b</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1125;0.1562;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1208;0.1646;0.3313;0.3938;1" dur="9.6s" begin="3.8s" repeatCount="indefinite"/>x</tspan></text>
+    </g>
+  </g>
+</svg>

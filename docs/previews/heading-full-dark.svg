@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="50" viewBox="0 0 500 50">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #a89c86;
+        --ink-dim: #7c7160;
+        --rubric: #ad4343;
+        --ink-glow: #fff5d6;
+        --rubric-glow: #ff7070;
+      }
+      @media (prefers-color-scheme: light) {
+        svg {
+          --ink-glow: #ffebb0;
+          --rubric-glow: #e64545;
+        }
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.82 0 0 0 0  0 0.50 0 0 0  0 0 0.10 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="0.95"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.5" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="hd-ch-rule" gradientUnits="userSpaceOnUse" x1="4" y1="30" x2="486" y2="30">
+      <stop offset="0%" stop-color="#ad4343" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#a89c86" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a89c86" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 章見出し (y=0..50) / Chapter header (y=0..50) -->
+  <g transform="translate(10, 17)" stroke="var(--rubric, #ad4343)" stroke-width="1" fill="none">
+    <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+    <circle cx="0" cy="-5" r="1.1" fill="var(--rubric, #ad4343)"/><circle cx="0" cy="5" r="1.1" fill="var(--rubric, #ad4343)"/>
+    <circle cx="-5" cy="0" r="1.1" fill="var(--rubric, #ad4343)"/><circle cx="5" cy="0" r="1.1" fill="var(--rubric, #ad4343)"/>
+  </g>
+  <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #ad4343)">IV.</text>
+  <text x="78" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #a89c86)" letter-spacing="1.2"><tspan>C</tspan><tspan>h</tspan><tspan>r</tspan><tspan>o</tspan><tspan>n</tspan><tspan>i</tspan><tspan>c</tspan><tspan>l</tspan><tspan>e</tspan><tspan>s</tspan></text>
+  <line x1="4" y1="30" x2="486" y2="30" stroke="url(#hd-ch-rule)" stroke-width="0.9"/>
+  <text x="78" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #7c7160)" letter-spacing="0.4">tabulae observationum</text>
+  <g filter="url(#ink-glow)">
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0114;0.0591;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>
+      <g transform="translate(10, 17)" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.3" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1.3" fill="var(--rubric-glow, #ff7070)"/><circle cx="0" cy="5" r="1.3" fill="var(--rubric-glow, #ff7070)"/>
+        <circle cx="-5" cy="0" r="1.3" fill="var(--rubric-glow, #ff7070)"/><circle cx="5" cy="0" r="1.3" fill="var(--rubric-glow, #ff7070)"/>
+      </g>
+      <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric-glow, #ff7070)">IV.</text>
+    </g>
+    <text x="78" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink-glow, #fff5d6)" letter-spacing="1.2"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0341;0.0818;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0432;0.0909;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0523;0.1000;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0614;0.1091;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0705;0.1182;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0795;0.1273;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0886;0.1364;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0977;0.1455;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1068;0.1545;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1159;0.1636;0.3057;0.3795;1" dur="8.8s" begin="1.2s" repeatCount="indefinite"/>s</tspan></text>
+  </g>
+</svg>

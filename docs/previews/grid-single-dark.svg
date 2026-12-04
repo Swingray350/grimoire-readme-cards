@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="188" viewBox="0 0 560 188">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #a89c86;
+        --ink-dim: #7c7160;
+        --rubric: #ad4343;
+        --ink-glow: #fff5d6;
+        --rubric-glow: #ff7070;
+      }
+      @media (prefers-color-scheme: light) {
+        svg {
+          --ink-glow: #ffebb0;
+          --rubric-glow: #e64545;
+        }
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.82 0 0 0 0  0 0.50 0 0 0  0 0 0.10 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="0.95"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.5" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 本体：2列／1列 機器・ツールグリッドカード / Body: 1-column or 2-column tools/items grid card -->
+  <g transform="translate(0, 4)">
+    <g transform="translate(8, 12)">
+      <g transform="translate(6, 10)" stroke="var(--rubric, #ad4343)" stroke-width="1" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1" fill="var(--rubric, #ad4343)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #ad4343)"/>
+        <circle cx="-5" cy="0" r="1" fill="var(--rubric, #ad4343)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #ad4343)"/>
+      </g>
+      <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #a89c86)"><tspan>K</tspan><tspan>i</tspan><tspan>C</tspan><tspan>a</tspan><tspan>d</tspan> <tspan>9</tspan></text>
+      <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #7c7160)">PCB Alchemy Bench</text>
+      <line x1="20" y1="40" x2="536" y2="40" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-opacity="0.45"/>
+      <g filter="url(#ink-glow)">
+        <g transform="translate(6, 10)" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.3" fill="none" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0104;0.0542;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>
+          <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        </g>
+        <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink-glow, #fff5d6)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0292;0.0729;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>K</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0375;0.0813;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0458;0.0896;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0542;0.0979;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0625;0.1062;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>d</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0708;0.1146;0.2813;0.3438;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>9</tspan></text>
+      </g>
+    </g>
+    <g transform="translate(8, 68)">
+      <g transform="translate(6, 10)" stroke="var(--rubric, #ad4343)" stroke-width="1" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1" fill="var(--rubric, #ad4343)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #ad4343)"/>
+        <circle cx="-5" cy="0" r="1" fill="var(--rubric, #ad4343)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #ad4343)"/>
+      </g>
+      <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #a89c86)"><tspan>S</tspan><tspan>a</tspan><tspan>l</tspan><tspan>e</tspan><tspan>a</tspan><tspan>e</tspan> <tspan>L</tspan><tspan>o</tspan><tspan>g</tspan><tspan>i</tspan><tspan>c</tspan></text>
+      <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #7c7160)">Signal Divination</text>
+      <line x1="20" y1="40" x2="536" y2="40" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-opacity="0.45"/>
+      <g filter="url(#ink-glow)">
+        <g transform="translate(6, 10)" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.3" fill="none" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0104;0.0542;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>
+          <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        </g>
+        <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink-glow, #fff5d6)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0292;0.0729;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0375;0.0813;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0458;0.0896;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0542;0.0979;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0625;0.1062;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0708;0.1146;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>e</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0792;0.1229;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>L</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0875;0.1313;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0958;0.1396;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>g</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1042;0.1479;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1125;0.1562;0.3229;0.3854;1" dur="9.6s" begin="2.8s" repeatCount="indefinite"/>c</tspan></text>
+      </g>
+    </g>
+    <g transform="translate(8, 124)">
+      <g transform="translate(6, 10)" stroke="var(--rubric, #ad4343)" stroke-width="1" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1" fill="var(--rubric, #ad4343)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #ad4343)"/>
+        <circle cx="-5" cy="0" r="1" fill="var(--rubric, #ad4343)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #ad4343)"/>
+      </g>
+      <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #a89c86)"><tspan>N</tspan><tspan>e</tspan><tspan>o</tspan><tspan>v</tspan><tspan>i</tspan><tspan>m</tspan></text>
+      <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #7c7160)">The Scribe's Quill</text>
+      <line x1="20" y1="40" x2="536" y2="40" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-opacity="0.45"/>
+      <g filter="url(#ink-glow)">
+        <g transform="translate(6, 10)" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.3" fill="none" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0104;0.0542;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>
+          <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        </g>
+        <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink-glow, #fff5d6)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0292;0.0729;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>N</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0375;0.0813;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0458;0.0896;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0542;0.0979;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>v</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0625;0.1062;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0708;0.1146;0.2813;0.3438;1" dur="9.6s" begin="5.2s" repeatCount="indefinite"/>m</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="24" viewBox="0 0 800 24">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #a89c86;
+        --ink-dim: #7c7160;
+        --rubric: #ad4343;
+        --ink-glow: #fff5d6;
+        --rubric-glow: #ff7070;
+      }
+      @media (prefers-color-scheme: light) {
+        svg {
+          --ink-glow: #ffebb0;
+          --rubric-glow: #e64545;
+        }
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.82 0 0 0 0  0 0.50 0 0 0  0 0 0.10 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="0.95"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.5" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="div-ink-left" gradientUnits="userSpaceOnUse" x1="20" y1="12" x2="380" y2="12">
+      <stop offset="0%" stop-color="#a89c86" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#a89c86" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a89c86" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="div-ink-right" gradientUnits="userSpaceOnUse" x1="420" y1="12" x2="780" y2="12">
+      <stop offset="0%" stop-color="#a89c86" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#a89c86" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a89c86" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <line x1="20" y1="12" x2="380" y2="12" stroke="url(#div-ink-left)" stroke-width="0.9"/>
+  <line x1="420" y1="12" x2="780" y2="12" stroke="url(#div-ink-right)" stroke-width="0.9"/>
+
+  <polygon points="356.0,9.5 358.5,12 356.0,14.5 353.5,12" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.9"/>
+  <polygon points="444.0,9.5 446.5,12 444.0,14.5 441.5,12" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.9"/>
+
+  <!-- 中央の朱インク写本クロス（通常色ベース） / Central rubric manuscript cross (base ink layer) -->
+  <g transform="translate(400, 12)" stroke="var(--rubric, #ad4343)" stroke-width="1.1" fill="none">
+    <line x1="0" y1="-7" x2="0" y2="7"/><line x1="-7" y1="0" x2="7" y2="0"/>
+    <circle cx="0" cy="-7" r="1.4" fill="var(--rubric, #ad4343)"/><circle cx="0" cy="7" r="1.4" fill="var(--rubric, #ad4343)"/>
+    <circle cx="-7" cy="0" r="1.4" fill="var(--rubric, #ad4343)"/><circle cx="7" cy="0" r="1.4" fill="var(--rubric, #ad4343)"/>
+    <circle cx="0" cy="0" r="1.6" fill="var(--ink, #a89c86)" stroke="none"/>
+  </g>
+
+  <!-- 中央クロスの高輝度2層グロー脈動レイヤー（5.6秒周期） / Central cross dual-layer aura pulse layer (5.6s cycle) -->
+  <g transform="translate(400, 12)" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.4" fill="none" filter="url(#ink-glow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="5.6s" begin="0.6s" repeatCount="indefinite"/>
+    <line x1="0" y1="-7" x2="0" y2="7"/><line x1="-7" y1="0" x2="7" y2="0"/>
+    <circle cx="0" cy="-7" r="1.6" fill="var(--rubric-glow, #ff7070)"/><circle cx="0" cy="7" r="1.6" fill="var(--rubric-glow, #ff7070)"/>
+    <circle cx="-7" cy="0" r="1.6" fill="var(--rubric-glow, #ff7070)"/><circle cx="7" cy="0" r="1.6" fill="var(--rubric-glow, #ff7070)"/>
+    <circle cx="0" cy="0" r="1.9" fill="var(--ink-glow, #fff5d6)" stroke="none"/>
+  </g>
+</svg>

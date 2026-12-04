@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="144" viewBox="0 0 500 144">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #3a2d21;
+        --ink-dim: #6b5b49;
+        --rubric: #8c2626;
+        --ink-glow: #ffebb0;
+        --rubric-glow: #ff6b6b;
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.80 0 0 0 0  0 0.46 0 0 0  0 0 0.08 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="1.05"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.6" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 本体：魔術系統・波線中括弧リストカード / Body: Category wave-and-brace list card -->
+  <g transform="translate(0, 4)">
+    <text x="12" y="34" class="font-scribe-head" font-size="22" fill="var(--rubric, #8c2626)">Backend</text>
+    <path d="M 92.9,29 Q 142.5,25.0 192.0,29" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9"/>
+    <path d="M 200,20 C 206,20 204,27 211,29 C 204,31 206,38 200,38" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.1" stroke-linecap="round"/>
+    <text x="222" y="34" class="font-scribe-body" font-size="20" fill="var(--ink, #3a2d21)">Go, Python, SQL</text>
+
+    <text x="12" y="74" class="font-scribe-head" font-size="22" fill="var(--rubric, #8c2626)">Frontend</text>
+    <path d="M 99.6,69 Q 145.8,72.0 192.0,69" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9"/>
+    <path d="M 200,60 C 206,60 204,67 211,69 C 204,71 206,78 200,78" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.1" stroke-linecap="round"/>
+    <text x="222" y="74" class="font-scribe-body" font-size="20" fill="var(--ink, #3a2d21)">TypeScript, React</text>
+
+    <text x="12" y="114" class="font-scribe-head" font-size="22" fill="var(--rubric, #8c2626)">Infra</text>
+    <path d="M 63.2,109 Q 127.6,105.0 192.0,109" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9"/>
+    <path d="M 200,100 C 206,100 204,107 211,109 C 204,111 206,118 200,118" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.1" stroke-linecap="round"/>
+    <text x="222" y="114" class="font-scribe-body" font-size="20" fill="var(--ink, #3a2d21)">Docker, Terraform</text>
+  </g>
+</svg>

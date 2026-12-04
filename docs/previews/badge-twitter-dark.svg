@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="32" viewBox="0 0 124 32">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #a89c86;
+        --ink-dim: #7c7160;
+        --rubric: #ad4343;
+        --ink-glow: #fff5d6;
+        --rubric-glow: #ff7070;
+      }
+      @media (prefers-color-scheme: light) {
+        svg {
+          --ink-glow: #ffebb0;
+          --rubric-glow: #e64545;
+        }
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.82 0 0 0 0  0 0.50 0 0 0  0 0 0.10 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="0.95"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.5" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <line x1="8" y1="3" x2="116" y2="3" stroke="var(--ink-dim, #7c7160)" stroke-width="0.7" stroke-opacity="0.75"/>
+  <line x1="8" y1="29" x2="116" y2="29" stroke="var(--ink-dim, #7c7160)" stroke-width="0.7" stroke-opacity="0.75"/>
+
+  <g stroke="var(--rubric, #ad4343)" stroke-width="1" fill="none">
+    <line x1="10" y1="16" x2="18" y2="16"/><line x1="14" y1="12" x2="14" y2="20"/>
+    <circle cx="14" cy="16" r="1" fill="var(--rubric, #ad4343)"/>
+    <line x1="106" y1="16" x2="114" y2="16"/><line x1="110" y1="12" x2="110" y2="20"/>
+    <circle cx="110" cy="16" r="1" fill="var(--rubric, #ad4343)"/>
+  </g>
+
+  <text x="62.0" y="21.5" text-anchor="middle" class="font-scribe-body" font-size="21" fill="var(--ink, #a89c86)" letter-spacing="0.6"><tspan font-weight="bold" fill="var(--rubric, #ad4343)">T</tspan><tspan>w</tspan><tspan>i</tspan><tspan>t</tspan><tspan>t</tspan><tspan>e</tspan><tspan>r</tspan></text>
+  <text x="62.0" y="21.5" text-anchor="middle" class="font-scribe-body" font-size="21" fill="var(--ink-glow, #fff5d6)" letter-spacing="0.6" filter="url(#ink-glow)"><tspan font-weight="bold" fill="var(--rubric-glow, #ff7070)" fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0417;0.1000;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>T</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0528;0.1111;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>w</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0639;0.1222;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0750;0.1333;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0861;0.1444;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0972;0.1556;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1083;0.1667;0.3403;0.4306;1" dur="7.2s" begin="1.2s" repeatCount="indefinite"/>r</tspan></text>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="470" height="195" viewBox="0 0 470 195">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけクリーム芯＋琥珀金オーラで明暗差を際立たせる / Muted antique ink at rest; cream core with amber-gold aura when glowing */
+      svg {
+        --ink: #a89c86;
+        --ink-dim: #7c7160;
+        --rubric: #ad4343;
+        --ink-glow: #fff5d6;
+        --rubric-glow: #ff7070;
+      }
+      @media (prefers-color-scheme: light) {
+        svg {
+          --ink-glow: #ffebb0;
+          --rubric-glow: #e64545;
+        }
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+      .font-scribe-num {
+        font-family: 'Gabriola', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+      }
+    </style>
+    <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる / Dual-layer amber and rubric aura around cream/red cores for clear contrast on light backgrounds -->
+    <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.82 0 0 0 0  0 0.50 0 0 0  0 0 0.10 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="4.8" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="0.95"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="auraColor" stdDeviation="1.5" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="streak-rule-ink" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="454" y2="0">
+      <stop offset="0%" stop-color="#a89c86" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#a89c86" stop-opacity="0.72"/>
+      <stop offset="88%" stop-color="#a89c86" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#a89c86" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streak-rule-rubric" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="446" y2="0">
+      <stop offset="0%" stop-color="#ad4343" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#ad4343" stop-opacity="0.62"/>
+      <stop offset="85%" stop-color="#ad4343" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#ad4343" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 写本の完全透過フレーム（上下二重細罫線・余白縦ガイド・四隅クロス印章） / Transparent manuscript frame (double horizontal rules, side margin guides, corner crosses) -->
+  <line x1="16" y1="8.5" x2="454" y2="8.5" stroke="url(#streak-rule-ink)" stroke-width="0.9"/>
+  <line x1="24" y1="11.5" x2="446" y2="11.5" stroke="url(#streak-rule-rubric)" stroke-width="0.7"/>
+  <line x1="24" y1="183.5" x2="446" y2="183.5" stroke="url(#streak-rule-rubric)" stroke-width="0.7"/>
+  <line x1="16" y1="186.5" x2="454" y2="186.5" stroke="url(#streak-rule-ink)" stroke-width="0.9"/>
+  <line x1="7.5" y1="18" x2="7.5" y2="177" stroke="var(--ink-dim, #7c7160)" stroke-width="0.7" stroke-opacity="0.32"/>
+  <line x1="462.5" y1="18" x2="462.5" y2="177" stroke="var(--ink-dim, #7c7160)" stroke-width="0.7" stroke-opacity="0.32"/>
+  <g transform="translate(11.0, 10.5)" stroke="var(--rubric, #ad4343)" stroke-width="0.9" fill="none"><line x1="-4.0" y1="0" x2="4.0" y2="0"/><line x1="0" y1="-4.0" x2="0" y2="4.0"/><circle cx="-4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="-4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/></g>
+  <g transform="translate(459.0, 10.5)" stroke="var(--rubric, #ad4343)" stroke-width="0.9" fill="none"><line x1="-4.0" y1="0" x2="4.0" y2="0"/><line x1="0" y1="-4.0" x2="0" y2="4.0"/><circle cx="-4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="-4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/></g>
+  <g transform="translate(11.0, 184.5)" stroke="var(--rubric, #ad4343)" stroke-width="0.9" fill="none"><line x1="-4.0" y1="0" x2="4.0" y2="0"/><line x1="0" y1="-4.0" x2="0" y2="4.0"/><circle cx="-4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="-4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/></g>
+  <g transform="translate(459.0, 184.5)" stroke="var(--rubric, #ad4343)" stroke-width="0.9" fill="none"><line x1="-4.0" y1="0" x2="4.0" y2="0"/><line x1="0" y1="-4.0" x2="0" y2="4.0"/><circle cx="-4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="4.0" cy="0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="-4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/><circle cx="0" cy="4.0" r="1.0" fill="var(--rubric, #ad4343)" stroke="none"/></g>
+
+  <!-- カード見出しと右側ステータス印章 / Card heading and right status seal -->
+  <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink, #a89c86)" letter-spacing="0.8"><tspan>G</tspan><tspan>i</tspan><tspan>t</tspan><tspan>H</tspan><tspan>u</tspan><tspan>b</tspan> <tspan>S</tspan><tspan>t</tspan><tspan>r</tspan><tspan>e</tspan><tspan>a</tspan><tspan>k</tspan></text>
+  <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink-glow, #fff5d6)" letter-spacing="0.8" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0429;0.1029;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>G</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0543;0.1143;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0657;0.1257;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0771;0.1371;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>H</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0886;0.1486;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1600;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>b</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1114;0.1714;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1229;0.1829;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1343;0.1943;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1457;0.2057;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1571;0.2171;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1686;0.2286;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>k</tspan></text>
+  <polygon points="0,-4 4,0 0,4 -4,0" transform="translate(360.0, 27)" fill="var(--rubric, #ad4343)"/>
+  <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" transform="translate(360.0, 27)" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">
+    <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite"/>
+  </polygon>
+  <text x="444" y="31" class="font-scribe-body" font-size="14" font-weight="bold" fill="var(--rubric, #ad4343)" text-anchor="end">New Record</text>
+
+  <!-- メイン指標 / Primary streak metrics -->
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, #ad4343)">Current: 9 Days</text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">Current: 9 Days<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
+  <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, #a89c86)" text-anchor="end">Best Record: 9 Days (100%)</text>
+
+  <!-- 12連月相（三日月→満月）の暦と波状オーラ発光 / 12-phase lunar calendar with wave aura glow -->
+  <line x1="24" y1="88" x2="446" y2="88" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g stroke-linecap="round">
+    <circle cx="36" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 36.0,80.0 A 8.0,8.0 0 0,1 36.0,96.0 A 5.12,8.0 0 0,0 36.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="72" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 72.0,80.0 A 8.0,8.0 0 0,1 72.0,96.0 A 3.93,8.0 0 0,0 72.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="108" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 108.0,80.0 A 8.0,8.0 0 0,1 108.0,96.0 A 2.73,8.0 0 0,0 108.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="144" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 144.0,80.0 A 8.0,8.0 0 0,1 144.0,96.0 A 1.54,8.0 0 0,0 144.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="180" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 180.0,80.0 A 8.0,8.0 0 0,1 180.0,96.0 A 0.35,8.0 0 0,0 180.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="216" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 216.0,80.0 A 8.0,8.0 0 0,1 216.0,96.0 A 0.84,8.0 0 0,1 216.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="252" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 252.0,80.0 A 8.0,8.0 0 0,1 252.0,96.0 A 2.04,8.0 0 0,1 252.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="288" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 288.0,80.0 A 8.0,8.0 0 0,1 288.0,96.0 A 3.23,8.0 0 0,1 288.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="324" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 324.0,80.0 A 8.0,8.0 0 0,1 324.0,96.0 A 4.42,8.0 0 0,1 324.0,80.0 Z" fill="#ad4343" stroke="#ad4343" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="360" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 360.0,80.0 A 8.0,8.0 0 0,1 360.0,96.0 A 5.61,8.0 0 0,1 360.0,80.0 Z" fill="#ad4343" stroke="#ad4343" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="396" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 396.0,80.0 A 8.0,8.0 0 0,1 396.0,96.0 A 6.81,8.0 0 0,1 396.0,80.0 Z" fill="#ad4343" stroke="#ad4343" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="432" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <circle cx="432" cy="88" r="8.0" fill="#ad4343" stroke="#ad4343" stroke-width="0.8"/>
+  </g>
+  <g filter="url(#ink-glow)" fill="var(--ink-glow, #fff5d6)" stroke="var(--ink-glow, #fff5d6)" stroke-width="0.8" stroke-linejoin="round">
+    <path d="M 36.0,80.0 A 8.0,8.0 0 0,1 36.0,96.0 A 5.12,8.0 0 0,0 36.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2400;0.3000;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 72.0,80.0 A 8.0,8.0 0 0,1 72.0,96.0 A 3.93,8.0 0 0,0 72.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2514;0.3114;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 108.0,80.0 A 8.0,8.0 0 0,1 108.0,96.0 A 2.73,8.0 0 0,0 108.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2629;0.3229;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 144.0,80.0 A 8.0,8.0 0 0,1 144.0,96.0 A 1.54,8.0 0 0,0 144.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2743;0.3343;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 180.0,80.0 A 8.0,8.0 0 0,1 180.0,96.0 A 0.35,8.0 0 0,0 180.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2857;0.3457;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 216.0,80.0 A 8.0,8.0 0 0,1 216.0,96.0 A 0.84,8.0 0 0,1 216.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2971;0.3571;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 252.0,80.0 A 8.0,8.0 0 0,1 252.0,96.0 A 2.04,8.0 0 0,1 252.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3086;0.3686;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 288.0,80.0 A 8.0,8.0 0 0,1 288.0,96.0 A 3.23,8.0 0 0,1 288.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3200;0.3800;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 324.0,80.0 A 8.0,8.0 0 0,1 324.0,96.0 A 4.42,8.0 0 0,1 324.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3314;0.3914;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 360.0,80.0 A 8.0,8.0 0 0,1 360.0,96.0 A 5.61,8.0 0 0,1 360.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3429;0.4029;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 396.0,80.0 A 8.0,8.0 0 0,1 396.0,96.0 A 6.81,8.0 0 0,1 396.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3543;0.4143;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <circle cx="432" cy="88" r="8.0" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3657;0.4257;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- 右端ベスト到達マーカー / Rightmost best-record threshold marker -->
+  <line x1="446" y1="75" x2="446" y2="103" stroke="var(--rubric, #ad4343)" stroke-width="1.2" stroke-dasharray="2,2" stroke-opacity="0.75"/>
+  <text x="446" y="113" class="font-scribe-body" font-size="12" font-style="italic" fill="var(--rubric, #ad4343)" text-anchor="end">Best</text>
+
+  <!-- 下部2区画（完全透過のまま細枠と四隅ドットのみを描画する） / Bottom two panels (transparent background with thin frames and corner dots) -->
+  <polygon points="22,124 224,124 224,174 22,174" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-opacity="0.55"/>
+  <circle cx="22" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="224" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/>
+  <circle cx="22" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="224" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/>
+  <text x="123" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #7c7160)" text-anchor="middle">Current Span</text>
+  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #a89c86)" text-anchor="middle">Nov 23 - Dec 01</text>
+
+  <polygon points="246,124 448,124 448,174 246,174" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-opacity="0.55"/>
+  <circle cx="246" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="448" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/>
+  <circle cx="246" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="448" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/>
+  <text x="347" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #7c7160)" text-anchor="middle">Best: Nov 23 - Dec 01</text>
+  <text x="347" y="164" class="font-scribe-head" font-size="18.5" font-weight="bold" fill="var(--rubric, #ad4343)" text-anchor="middle">New Record!</text>
+  <text x="347" y="164" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--rubric-glow, #ff7070)" text-anchor="middle" filter="url(#ink-glow)" opacity="0">New Record!<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
+</svg>
