@@ -173,6 +173,12 @@ class GrimoireApiTests(unittest.TestCase):
         _assert_valid_grimoire_svg(self, svg_empty_lang.encode("utf-8"))
         self.assertIn("Arcana Null", svg_empty_lang)
 
+        # langs 惑星ドット先頭化: 12時位置から弧角ぶん戻した始点角度となること / Leading planet dot: arc starts behind 12 o'clock by arc angle
+        svg_arc_dir = build_langs_svg({"Python": 75, "Rust": 25}, "dark")
+        _assert_valid_grimoire_svg(self, svg_arc_dir.encode("utf-8"))
+        self.assertIn('transform="rotate(-360.00 108 130)"', svg_arc_dir)
+        self.assertIn('transform="rotate(-180.00 108 130)"', svg_arc_dir)
+
         # streak: 0日 / 更新中 / New Record / Streak states: 0 days, active run, and New Record
         for info in (
             calculate_streaks([]),
